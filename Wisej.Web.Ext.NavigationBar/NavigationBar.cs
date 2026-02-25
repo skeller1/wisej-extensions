@@ -462,7 +462,7 @@ namespace Wisej.Web.Ext.NavigationBar
 					}
 					else
 					{
-						this.Focusable = true;
+						this.Focusable = false;
 						this.KeyDown -= this.NavigationBar_KeyDown;
 						this.KeyPress -= this.NavigationBar_KeyPress;
 					}

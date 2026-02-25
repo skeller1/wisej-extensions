@@ -811,14 +811,24 @@ namespace Wisej.Web.Ext.NavigationBar
 			var navbar = this.NavigationBar;
 			if (navbar != null)
 			{
-				navbar.CompactViewChanged -= this.Navbar_CompactViewChanged;
-				navbar.CompactViewChanged += this.Navbar_CompactViewChanged;
+				if (this._navbar != navbar)
+				{
+					if (this._navbar != null)
+					{
+						this._navbar.CompactViewChanged -= this.Navbar_CompactViewChanged;
+					}
+					navbar.CompactViewChanged += this.Navbar_CompactViewChanged;
+				}
 			}
+			else if (this._navbar != null)
+			{
+				this._navbar.CompactViewChanged -= this.Navbar_CompactViewChanged;
+			}
+			this._navbar = navbar;
 
 			var parent = this.Parent;
 			if (parent != null)
 			{
-				parent.Resize -= Parent_Resize;
 				parent.Resize += Parent_Resize;
 			}
 
